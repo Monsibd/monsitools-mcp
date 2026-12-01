@@ -8,7 +8,7 @@ Language models are unreliable at arithmetic. With this server connected, the as
 - **Transport:** Streamable HTTP, JSON replies, stateless (no sessions, no event stream)
 - **Docs:** https://monsitools.com/developers#mcp
 - **Calculator list with formulas:** https://monsitools.com/api-tools.json
-- **Official MCP Registry:** `com.monsitools/calculators`
+- **Official MCP Registry:** `com.monsitools/calculators` ([registry auth](https://monsitools.com/.well-known/mcp-registry-auth))
 
 This repository holds documentation and client configs. The server itself runs on monsitools.com; there is nothing to install or host.
 
@@ -18,9 +18,9 @@ All three tools are read-only.
 
 | Tool | What it does | Key needed |
 |---|---|---|
-| `search_calculators` | Finds calculators by keyword, like "runway", "break even" or "roas". Returns each match's slug, name, category and input names. | No |
+| `search_calculators` | Finds calculators by keyword, like "runway", "break even" or "roas". Accepts optional `category` and `limit` (1 to 50) arguments. Returns each match's slug, name, category and input names. | No |
 | `describe_calculator` | Returns one calculator's formula, inputs and page URL. | No |
-| `calculate` | Runs a calculator on numeric inputs and returns the result. Every declared input is required, so a missing one is an error, never a silent zero. | No for 10 a day per IP address; a Premium key for more |
+| `calculate` | Runs a `math`-mode calculator on numeric inputs and returns the result. Every declared input is required, so a missing one is an error, never a silent zero. | No for 10 a day per IP address; a Premium key for more |
 
 ## Limits
 
