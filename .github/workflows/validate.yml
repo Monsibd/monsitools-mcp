@@ -1,0 +1,47 @@
+name: Validate configs and docs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON client configs and endpoint
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys
+
+          files = sorted(glob.glob("configs/*.json"))
+          assert files, "No JSON configs found in configs/"
+          for path in files:
+              with open(path, encoding="utf-8") as f:
+                  data = json.load(f)
+              text = json.dumps(data)
+              assert "https://monsitools.com/mcp" in text, f"{path}: missing https://monsitools.com/mcp"
+              print(f"OK {path}")
+
+          readme = open("README.md", encoding="utf-8").read()
+          for token in ("https://monsitools.com/mcp", "search_calculators", "describe_calculator", "calculate"):
+              assert token in readme, f"README.md missing {token}"
+          print("OK README.md")
+          PY
+
+      - name: Validate shell examples
+        run: |
+          for f in examples/*.sh; do
+            bash -n "$f"
+            test -x "$f" || { echo "$f is not executable"; exit 1; }
+            echo "OK $f"
+          done
