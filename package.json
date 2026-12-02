@@ -4,7 +4,7 @@
   "description": "MCP stdio bridge and configs for MonsiTools remote calculator server (https://monsitools.com/mcp).",
   "type": "module",
   "bin": {
-    "monsitools-mcp": "./bin/monsitools-mcp.mjs"
+    "monsitools-mcp": "bin/monsitools-mcp.mjs"
   },
   "files": [
     "bin/",
@@ -31,7 +31,7 @@
   "homepage": "https://monsitools.com/developers#mcp",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Monsibd/monsitools-mcp.git"
+    "url": "git+https://github.com/Monsibd/monsitools-mcp.git"
   },
   "bugs": {
     "url": "https://github.com/Monsibd/monsitools-mcp/issues"
