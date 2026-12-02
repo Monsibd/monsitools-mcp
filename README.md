@@ -51,6 +51,16 @@ claude mcp add --transport http monsitools https://monsitools.com/mcp \
 
 **Cline**: see [`llms-install.md`](llms-install.md), which Cline can follow on its own.
 
+**Stdio clients (`npx`, zero dependencies)**
+
+Clients that require a local stdio command can bridge straight to `https://monsitools.com/mcp` using Node 18+ (see [`configs/claude-desktop-npx.json`](configs/claude-desktop-npx.json)):
+
+```bash
+npx -y monsitools-mcp
+# with a Premium key:
+MONSITOOLS_API_KEY=mt_live_YOUR_KEY npx -y monsitools-mcp
+```
+
 Clients that can't send custom headers can still connect with just the URL and use the keyless allowance.
 
 ## Try it without a client

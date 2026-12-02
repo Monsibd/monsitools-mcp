@@ -1,0 +1,39 @@
+{
+  "name": "monsitools-mcp",
+  "version": "1.0.2",
+  "description": "MCP stdio bridge and configs for MonsiTools remote calculator server (https://monsitools.com/mcp).",
+  "type": "module",
+  "bin": {
+    "monsitools-mcp": "./bin/monsitools-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "configs/",
+    "examples/",
+    "llms-install.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "calculators",
+    "finance",
+    "saas",
+    "ecommerce",
+    "monsitools"
+  ],
+  "author": "Raian Mehrak Noor",
+  "license": "MIT",
+  "homepage": "https://monsitools.com/developers#mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Monsibd/monsitools-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Monsibd/monsitools-mcp/issues"
+  }
+}

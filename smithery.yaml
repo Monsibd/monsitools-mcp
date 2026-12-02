@@ -1,0 +1,14 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      monsitoolsApiKey:
+        type: string
+        description: Optional MonsiTools Premium API key (mt_live_...) for unlimited daily calculate calls. Leave blank for 10 keyless calculations per day per IP.
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["bin/monsitools-mcp.mjs"],
+      env: config.monsitoolsApiKey ? { MONSITOOLS_API_KEY: config.monsitoolsApiKey } : {}
+    })
