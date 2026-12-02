@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "monsitools": {
+      "command": "npx",
+      "args": ["-y", "monsitools-mcp"],
+      "env": {
+        "MONSITOOLS_API_KEY": ""
+      }
+    }
+  }
+}
