@@ -93,3 +93,19 @@ Questions or a calculator that gives a wrong answer: use the [contact form](http
 ## Privacy
 
 See https://monsitools.com/privacy.
+
+## Try online on Glama
+
+Browse the full tool list, inspect schemas, and test the server online with [MCP Inspector](https://glama.ai/mcp/inspector) via the [MonsiTools listing on Glama](https://glama.ai/mcp/connectors/com.monsitools/calculators).
+
+## Popular Calculators Exposed via MCP
+
+- **Finance & Valuation:** [NPV Calculator](https://monsitools.com/npv-calculator), [WACC Calculator](https://monsitools.com/wacc-calculator), [XIRR Calculator](https://monsitools.com/xirr-calculator), [Debt-to-Equity Ratio](https://monsitools.com/debt-to-equity-ratio-calculator), [Working Capital](https://monsitools.com/working-capital-calculator)
+- **Ecommerce & Logistics:** [Amazon FBA Fee Calculator](https://monsitools.com/amazon-fba-fee-calculator), [Shipping Cost Calculator](https://monsitools.com/shipping-cost-calculator), [Landed Cost per Unit](https://monsitools.com/landed-cost-per-unit-calculator), [ROAS Calculator](https://monsitools.com/roas-calculator), [Break-Even Calculator](https://monsitools.com/break-even-calculator)
+- **SaaS & Operations:** [MRR Calculator](https://monsitools.com/mrr-calculator), [SaaS Runway Calculator](https://monsitools.com/saas-runway-calculator), [OSHA TRIR Calculator](https://monsitools.com/osha-recordable-incident-rate-calculator), [Chained Workflows](https://monsitools.com/workflows)
+
+## Sister Tools by Monsibd
+
+- [MonsiKit](https://monsikit.com): Excel and Word client delivery templates for solo freelancers and studios.
+- [MonsiTag](https://monsitag.com): Garment costing calculators, apparel BOM/order spreadsheets, and Shopify apparel CSV cleanup.
+- [MonsiQuote](https://monsiquote.com): Embeddable quote range calculators for local contractors.
