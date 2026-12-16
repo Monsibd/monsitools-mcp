@@ -13,6 +13,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  notepad-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Require CHANGELOG.md update on pull requests
+        run: |
+          git fetch --no-tags origin "${{ github.base_ref }}"
+          CHANGED=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+          echo "Changed files:"
+          echo "$CHANGED"
+          if ! echo "$CHANGED" | grep -qx 'CHANGELOG.md'; then
+            echo "::error::Pull requests must update CHANGELOG.md with everything added, changed, or removed before pushing."
+            exit 1
+          fi
+          echo "OK: CHANGELOG.md updated in this PR."
+
   validate:
     runs-on: ubuntu-latest
     steps:
