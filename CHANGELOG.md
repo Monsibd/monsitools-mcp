@@ -1,0 +1,10 @@
+# Changelog
+
+All notable changes to `monsitools-mcp`, newest first.
+
+## Unreleased
+- `2026-12-16`: Added `CHANGELOG.md`, added the `notepad-check` PR CI job in `.github/workflows/validate.yml`, and updated `CLAUDE.md` to require updating `CHANGELOG.md` with everything added, changed, or removed before every push or pull request.
+- `2026-12-06`: Added Glama MCP Inspector section, popular calculator links, and sister product links to `README.md`.
+- `2026-12-02` (`#6`): Normalized `bin` path and `git+` repository URL in `package.json`.
+- `2026-12-02` (`#5`): Added publishable `npx monsitools-mcp` stdio bridge (`monsitools-mcp@1.0.2` on npm) plus `glama.json` and `smithery.yaml` descriptors.
+- `2026-12-01` (`#4`): Added CI validation workflow (`.github/workflows/validate.yml`) and complete MCP tool docs.

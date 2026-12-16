@@ -29,3 +29,9 @@ Check a claim against `src/worker.js` before changing it in the docs. To test th
 ## Writing
 
 Follow the MonsiTools writing rules (`docs/writing-style.md` in that repo): plain words, no em or en dashes, never describe MonsiTools as "free" except when stating the keyless allowance with its number.
+
+## Before pushing
+
+- Update `CHANGELOG.md` (under `## Unreleased`) with everything Added, Changed, or Removed before every push or pull request.
+- The `notepad-check` job in `.github/workflows/validate.yml` rejects any pull request that omits a `CHANGELOG.md` update.
+- Merge via feature branch (`claude/*`) PR with green CI, never push directly to `main`, and sync `monsi-ops-hub` after merging.
