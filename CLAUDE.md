@@ -35,3 +35,7 @@ Follow the MonsiTools writing rules (`docs/writing-style.md` in that repo): plai
 - Update `CHANGELOG.md` (under `## Unreleased`) with everything Added, Changed, or Removed before every push or pull request.
 - The `notepad-check` job in `.github/workflows/validate.yml` rejects any pull request that omits a `CHANGELOG.md` update.
 - Merge via feature branch (`claude/*`) PR with green CI, never push directly to `main`, and sync `monsi-ops-hub` after merging.
+
+## Efficiency
+
+- Always follow `.claude/skills/monsi-ultra-lean/SKILL.md` (batch calls, targeted reads, smallest complete diff, terse chat replies, and propagate the same directive to every subagent).
