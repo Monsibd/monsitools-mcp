@@ -3,6 +3,7 @@
 All notable changes to `monsitools-mcp`, newest first.
 
 ## Unreleased
+- Added combined `monsi-ultra-lean` efficiency skill (`2026-12-25`): added `.claude/skills/monsi-ultra-lean/SKILL.md` (unifying `ponytail`, `caveman`/`ultracave`, `lean-build`, `effort-optimizer`, and `smart-explore` with mandatory subagent inheritance) and wired it into `CLAUDE.md`.
 - `2026-12-16`: Added `CHANGELOG.md`, added the `notepad-check` PR CI job in `.github/workflows/validate.yml`, and updated `CLAUDE.md` to require updating `CHANGELOG.md` with everything added, changed, or removed before every push or pull request.
 - `2026-12-06`: Added Glama MCP Inspector section, popular calculator links, and sister product links to `README.md`.
 - `2026-12-02` (`#6`): Normalized `bin` path and `git+` repository URL in `package.json`.
