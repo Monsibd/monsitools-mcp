@@ -1,8 +1,11 @@
 {
   "name": "monsitools-mcp",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "MCP stdio bridge and configs for MonsiTools remote calculator server (https://monsitools.com/mcp).",
   "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
   "bin": {
     "monsitools-mcp": "bin/monsitools-mcp.mjs"
   },
