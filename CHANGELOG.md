@@ -3,6 +3,7 @@
 All notable changes to `monsitools-mcp`, newest first.
 
 ## Unreleased
+- Quality audit overhaul (`audit/2027-01-quality-overhaul`, `2027-01-02`): hardened `bin/monsitools-mcp.mjs` to reject non-object/array JSON-RPC lines locally with `-32600`, preserve upstream JSON-RPC error codes on non-2xx responses, and forward `Mcp-Protocol-Version`/`Mcp-Session-Id` headers; added `tests/stdio.test.mjs`.
 
 ## 1.0.3 (2026-12-27)
 - Bumped package version to `1.0.3` to release the stdio bridge hardening from PR #10: serialized stdin request queue, 30-second upstream `AbortSignal.timeout(30000)`, and structured JSON-RPC `-32000` error wrapping for non-OK HTTP and non-JSON upstream responses.

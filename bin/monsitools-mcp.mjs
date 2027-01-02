@@ -9,13 +9,16 @@ const API_KEY = (process.env.MONSITOOLS_API_KEY || "").trim();
 
 const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
 
-function writeJsonRpcError(req, message) {
-  if (req && Object.prototype.hasOwnProperty.call(req, "id") && req.id !== undefined) {
+let sessionId = "";
+let protocolVersion = "";
+
+function writeJsonRpcError(req, message, code = -32000) {
+  if (req && typeof req === "object" && !Array.isArray(req) && Object.prototype.hasOwnProperty.call(req, "id") && req.id !== undefined) {
     process.stdout.write(
       JSON.stringify({
         jsonrpc: "2.0",
         id: req.id,
-        error: { code: -32000, message }
+        error: { code, message }
       }) + "\n"
     );
   }
@@ -31,11 +34,17 @@ async function forward(line) {
     process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }) + "\n");
     return;
   }
+  if (!req || typeof req !== "object" || Array.isArray(req)) {
+    process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } }) + "\n");
+    return;
+  }
   const headers = {
     "Content-Type": "application/json",
     "Accept": "application/json"
   };
   if (API_KEY) headers.Authorization = `Bearer ${API_KEY}`;
+  if (protocolVersion) headers["Mcp-Protocol-Version"] = protocolVersion;
+  if (sessionId) headers["Mcp-Session-Id"] = sessionId;
 
   try {
     const res = await fetch(ENDPOINT, {
@@ -44,15 +53,21 @@ async function forward(line) {
       body: JSON.stringify(req),
       signal: AbortSignal.timeout(30000)
     });
+    const nextSid = res.headers && typeof res.headers.get === "function" ? res.headers.get("mcp-session-id") : null;
+    if (nextSid) sessionId = nextSid;
     if (res.status === 202 || res.status === 204) return;
     const text = await res.text();
     if (!res.ok) {
       let msg = `Upstream MCP HTTP ${res.status}`;
+      let code = -32000;
       try {
         const parsedErr = JSON.parse(text);
-        if (parsedErr && parsedErr.error && typeof parsedErr.error.message === "string") msg = parsedErr.error.message;
+        if (parsedErr && parsedErr.error) {
+          if (typeof parsedErr.error.message === "string") msg = parsedErr.error.message;
+          if (typeof parsedErr.error.code === "number") code = parsedErr.error.code;
+        }
       } catch { /* non-JSON error page */ }
-      writeJsonRpcError(req, msg);
+      writeJsonRpcError(req, msg, code);
       return;
     }
     if (!text.trim()) return;
@@ -62,6 +77,9 @@ async function forward(line) {
     } catch {
       writeJsonRpcError(req, "Upstream MCP returned invalid JSON");
       return;
+    }
+    if (req.method === "initialize" && parsed && parsed.result && typeof parsed.result.protocolVersion === "string") {
+      protocolVersion = parsed.result.protocolVersion;
     }
     process.stdout.write(JSON.stringify(parsed) + "\n");
   } catch (err) {
